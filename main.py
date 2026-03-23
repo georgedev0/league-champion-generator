@@ -1,7 +1,5 @@
 import random
 from helpers import get_party_size, get_roles, get_full_team
-from dictionaries import party
-
 
 def main():
     # Entry point of the program.

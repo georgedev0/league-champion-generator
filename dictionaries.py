@@ -51,12 +51,3 @@ champions = {
         "Zac", "Zilean", "Zyra", "Miss Fortune"
     ]
 }
-
-
-
-party = {
-    "solo": 1,
-    "duo": 2,
-    "trio": 3,
-    "full": 5
-}

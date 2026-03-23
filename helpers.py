@@ -1,8 +1,11 @@
 import random
-from dictionaries import champions, party
+from dictionaries import champions
 
 
 def get_party_size(prompt):
+    #Asks the user for a number of players between 1 and 5.
+    #Keeps asking until a valid number is entered, no special charactes are allowed.
+    #The entered number is then used as a parameter in get_roles().
     while True:
         try:
             party_size = int(input(prompt))
