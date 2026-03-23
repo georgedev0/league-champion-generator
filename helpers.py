@@ -2,15 +2,16 @@ import random
 from dictionaries import champions, party
 
 
-def get_party_size():
-    # Asks the user for a party size and keeps asking until a valid one is entered.
-    # .lower() normalizes the input so "Solo" and "SOLO" both work.
-    # Returns the validated party size string (e.g. "duo").
-    party_size = input('Are you playing solo, duo, trio or full?: ').lower()
-    while party_size not in party:
-        print('Please enter a valid party size: solo, duo, trio or full.')
-        party_size = input('Are you playing solo, duo, trio or full?: ').lower()
-    return party_size
+def get_party_size(prompt):
+    while True:
+        try:
+            party_size = int(input(prompt))
+            if 1 <= party_size <= 5:
+                return party_size
+            else:
+                print('The number must be between 1 and 5. Try again: ')
+        except ValueError:
+            print('Please enter a valid number of players between 1 and 5: ')
 
 
 def get_role(prompt):
