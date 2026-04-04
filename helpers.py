@@ -34,14 +34,15 @@ def get_roles(n):
     # Asks the user to enter n roles, one at a time.
     # Uses a set to track already-entered roles and prevent duplicates.
     # For each valid, non-duplicate role, prints a random champion from that role's list.
-    role_set = set()
+    role_dict = {}
     for r in range(n):
         role = get_role(f'Enter role {r + 1}: ')
-        while role in role_set:
+        while role in role_dict:
             print(f'{role.capitalize()} was already entered. Please choose a different role.')
             role = get_role(f'Enter role {r + 1}: ')
-        role_set.add(role)
-        print(f'{role.capitalize()}: {random.choice(champions[role])}')
+        role_dict[role] = random.choice(champions[role])
+    for role, champion_name in role_dict.items(): 
+        print(f'{role.capitalize()}: {champion_name.capitalize()}')
 
 
 def get_full_team():
@@ -50,3 +51,4 @@ def get_full_team():
     # and picks a random champion from each role's list.
     for role, champion_list in champions.items():
         print(f'{role.capitalize()}: {random.choice(champion_list)}')
+
